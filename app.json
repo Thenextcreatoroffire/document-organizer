@@ -1,0 +1,93 @@
+{
+  "expo": {
+    "name": "Document Organizer",
+    "slug": "document-organizer",
+    "scheme": "documentorganizer",
+    "version": "1.4.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.thenextcreatoroffire.documentorganizer",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.thenextcreatoroffire.documentorganizer",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/icon-foreground.png",
+        "monochromeImage": "./assets/icon-foreground.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon-foreground.png",
+          "imageWidth": 180,
+          "backgroundColor": "#F2F2EF",
+          "dark": {
+            "image": "./assets/icon-foreground-dark.png",
+            "backgroundColor": "#1D1E22"
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Камера нужна, чтобы фотографировать документы.",
+          "photosPermission": "Доступ к фото нужен, чтобы добавлять снимки документов.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Face ID закрывает твои документы от посторонних."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon-foreground.png",
+          "color": "#111113"
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": false,
+          "faceIDPermission": false
+        }
+      ],
+      [
+        "llama.rn",
+        {
+          "enableEntitlements": true,
+          "entitlementsProfile": [
+            "production",
+            "iphone"
+          ],
+          "forceCxx20": true,
+          "enableOpenCLAndHexagon": false
+        }
+      ]
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./public/favicon.png",
+      "name": "Document Organizer",
+      "shortName": "Документы",
+      "lang": "ru",
+      "themeColor": "#F2F2EF",
+      "backgroundColor": "#F2F2EF"
+    }
+  }
+}
